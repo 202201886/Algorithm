@@ -1,17 +1,19 @@
 def CoinChange(change):
     coins = [500, 100, 50, 10]
     count = 0
+    i = 0
 
-    for coin in coins:
-        # Calculate the number of coins
+    while i < len(coins):
+        coin = coins[i]
+
         num = change // coin
         count += num
-
-        # Update the remaining change
         change %= coin
 
         if num > 0:
-            print(f"{coin} won: {num}")
+            print(coin, "won:", num, "개")
+
+        i = i + 1
 
     return count
 
